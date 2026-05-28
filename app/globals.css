@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg text-ink font-sans;
+    font-feature-settings: "ss01", "ss02", "cv01", "cv11";
+    background-image:
+      radial-gradient(circle at 50% -10%, rgba(59, 130, 246, 0.06), transparent 50%),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-attachment: fixed;
+  }
+
+  /* Selection */
+  ::selection {
+    background: rgba(59, 130, 246, 0.4);
+    color: #fff;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-container px-6 md:px-8;
+  }
+
+  .section-label {
+    @apply text-[11px] font-semibold uppercase text-accent tracking-wider3;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 rounded-full border border-line-bright bg-bg-elev px-3 py-1.5 text-[12px] font-medium text-ink-2 tracking-wide;
+  }
+
+  .eyebrow-dot {
+    @apply h-1.5 w-1.5 rounded-full bg-accent;
+    box-shadow: 0 0 12px var(--tw-color-accent, #3b82f6);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2.5 text-[13px] font-medium text-white transition-colors hover:bg-accent-bright;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-md border border-line-bright bg-transparent px-4 py-2.5 text-[13px] font-medium text-ink transition-colors hover:bg-bg-elev;
+  }
+
+  .hairline {
+    @apply h-px w-full bg-line;
+  }
+}
+
+/* Smooth fade for capabilities tab transitions */
+.cap-fade-enter {
+  opacity: 0;
+  transform: translateY(4px);
+}
+.cap-fade-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* ---- Spotlight grid: dim non-active cards when one is hovered/focused ---- */
+/* Uses CSS :has() — supported in all current Chromium, Safari, Firefox 121+. */
+/* Restricted to hover-capable devices so touch doesn't get a dim-everything effect. */
+.spotlight-grid .spotlight-card {
+  transition: opacity 0.3s ease;
+}
+@media (hover: hover) {
+  .spotlight-grid:has(.spotlight-card:hover) .spotlight-card:not(:hover) {
+    opacity: 0.5;
+  }
+}
+.spotlight-grid:has(.spotlight-card:focus-within) .spotlight-card:not(:focus-within) {
+  opacity: 0.5;
+}
+@media (prefers-reduced-motion: reduce) {
+  .spotlight-grid .spotlight-card {
+    transition: none;
+  }
+}
+
+/* ---- Hero infrastructure graph ---- */
+.hero-graph-label {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 3px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: fill 0.3s ease;
+}
+.hero-graph-core-label {
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-size: 3.4px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.hero-pulse {
+  animation: hero-pulse 3.2s ease-out infinite;
+}
+@keyframes hero-pulse {
+  0%   { transform: scale(0.7); opacity: 0.55; }
+  70%  { transform: scale(2.0); opacity: 0; }
+  100% { transform: scale(2.0); opacity: 0; }
+}
+.hero-core-ring {
+  animation: hero-core-ring 4s ease-in-out infinite;
+}
+@keyframes hero-core-ring {
+  0%, 100% { transform: scale(1);    opacity: 0.5; }
+  50%      { transform: scale(1.08); opacity: 0.9; }
+}
+.hero-packet {
+  opacity: 0.85;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-pulse,
+  .hero-core-ring { animation: none; }
+  .hero-packet { display: none; }
+  .hero-graph animateMotion { display: none; }
+}
+
+/* ---- Services workflow flow ---- */
+.workflow-step {
+  animation: workflow-pulse 4.2s ease-in-out infinite;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+.workflow-step-num {
+  transition: color 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+@keyframes workflow-pulse {
+  0%, 100%   { border-color: var(--line, #26262b); background-color: var(--bg-elev, #121214); }
+  /* highlight window per-step is offset by animation-delay */
+  8%, 16%    { border-color: rgba(96,165,250,0.55); background-color: rgba(59,130,246,0.06); }
+}
+.workflow-connector {
+  position: relative;
+  overflow: hidden;
+}
+.workflow-connector::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, #60a5fa, transparent);
+  transform: translateY(-100%);
+  animation: workflow-travel 4.2s linear infinite;
+}
+@keyframes workflow-travel {
+  0%   { transform: translateY(-100%); opacity: 0; }
+  50%  { opacity: 1; }
+  100% { transform: translateY(100%);  opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workflow-step { animation: none; }
+  .workflow-connector::after { animation: none; display: none; }
+}
